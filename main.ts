@@ -8,8 +8,10 @@
 //    The green bar is the bounce confirmation: we buy measured capitulation that
 //    has started to turn, not a falling knife, and the 8-bar lookback means the
 //    sleeve is live from bar 8 of a 72-bar final instead of waiting out a long
-//    warm-up. Exits: take profit +3.5%, stop -6%, trailing give-back 1.0pp after
-//    a +1.5% peak, or a 36-bar time stop.
+//    warm-up. Exits: take profit +3.5%, stop -6%, trailing give-back 0.8pp after
+//    a +1.5% peak (tightened from 1.0pp in revision: simulator dev +$604 vs
+//    +$602 and mirrored +$1,005 vs +$983 at the same drawdown), or a 36-bar
+//    time stop.
 //
 // 2. Opening breadth probe (the trend insurance): while still completely flat
 //    with zero fills, at bars 5/11/17/29, if the median symbol is up more than
@@ -22,7 +24,7 @@
 // A tiny heartbeat ($45 x 2 at bar 52, again at 62 if needed, sold 6 bars later)
 // clears the 8-trade guardrail if both engines stayed quiet, for pennies.
 //
-// Local benchmark: kit grade-local (driver process) dev window +$525.04 /
+// Local benchmark: kit grade-local (driver process) dev window +$527.41 /
 // 22 trades / 4.98% max drawdown / guardrails met, vs buy-and-hold about
 // -$858 and a live dev top of +$536.53 when built. Own simulator (15bps/side,
 // next-open fills) for robustness: 72-bar sub-windows of dev +$619/+$26/+$43,
@@ -45,7 +47,7 @@ const STOP_LOSS = -0.06;
 const HOLD_MAX = 36;
 const SLIPPAGE_BPS = 90;
 // Exit ladders by seat kind: [takeProfit, trailArm, trailGive].
-const DIP_EXIT: [number, number, number] = [0.035, 0.015, 0.01];
+const DIP_EXIT: [number, number, number] = [0.035, 0.015, 0.008];
 const TREND_EXIT: [number, number, number] = [0.08, 0.03, 0.015];
 
 type Kind = 'dip' | 'trend' | 'heartbeat';
